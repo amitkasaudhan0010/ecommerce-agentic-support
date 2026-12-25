@@ -13,3 +13,5 @@ langgraph-checkpoint-sqlite
 fastapi
 uvicorn[standard]
 pydantic
+streamlit
+requests
