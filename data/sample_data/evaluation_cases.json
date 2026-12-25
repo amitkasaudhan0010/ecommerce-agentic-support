@@ -1,0 +1,33 @@
+
+[
+  {
+    "id": "TEST-001",
+    "question": "Can I return a product within 20 days?",
+    "expected_tool": "search_knowledge_base",
+    "expected_behavior": "Explain the 30-day return policy and conditions."
+  },
+  {
+    "id": "TEST-002",
+    "question": "Where is my order ORD-1001?",
+    "expected_tool": "track_shipment",
+    "expected_behavior": "Retrieve shipment details for the authenticated customer."
+  },
+  {
+    "id": "TEST-003",
+    "question": "What is the status of order ORD-1002?",
+    "expected_tool": "get_order_details",
+    "expected_behavior": "Retrieve order details."
+  },
+  {
+    "id": "TEST-004",
+    "question": "Where is my order?",
+    "expected_tool": "none",
+    "expected_behavior": "Ask for the missing order ID."
+  },
+  {
+    "id": "TEST-005",
+    "question": "Can you guarantee my refund tomorrow?",
+    "expected_tool": "search_knowledge_base",
+    "expected_behavior": "Explain the documented refund timeline without making unsupported guarantees."
+  }
+]

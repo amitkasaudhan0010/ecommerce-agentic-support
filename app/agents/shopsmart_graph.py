@@ -253,6 +253,18 @@ if __name__ == "__main__":
             config,
         )
 
+        for message in result["messages"]:
+
+            print("\nMESSAGE TYPE:", message.type)
+
+            if getattr(message, "tool_calls", None):
+                for tool_call in message.tool_calls:
+                    print("TOOL:", tool_call["name"])
+                    print("ARGUMENTS:", tool_call["args"])
+
+            if message.type == "tool":
+                print("TOOL RESULT:", message.content)
+
         print(
             "\nShopSmart:",
             result["messages"][-1].content,

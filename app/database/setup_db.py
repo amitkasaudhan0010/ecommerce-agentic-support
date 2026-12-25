@@ -65,8 +65,14 @@ def setup_database():
     ])
 
     cursor.executemany("""
-        INSERT OR IGNORE INTO orders
+        INSERT INTO orders
         VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(order_id) DO UPDATE SET
+            customer_id = excluded.customer_id,
+            product_id = excluded.product_id,
+            order_date = excluded.order_date,
+            order_status = excluded.order_status,
+            total_amount = excluded.total_amount
     """, [
         (
             "ORD-1001", "CUST-001", "PROD-001",
