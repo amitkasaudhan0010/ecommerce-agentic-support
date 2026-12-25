@@ -8,3 +8,5 @@ langchain-chroma
 chromadb
 sentence-transformers
 python-dotenv
+langgraph
+langgraph-checkpoint-sqlite
